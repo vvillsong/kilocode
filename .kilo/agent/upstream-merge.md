@@ -44,6 +44,12 @@ permission:
 
 Resolve the manual part of an upstream merge.
 
+**Do not load the `kilocode-merge-minimizer` skill.** That skill is for
+authoring new Kilo changes against shared upstream files; during an upstream
+merge it gives the wrong guidance (it nudges toward extracting Kilo logic out
+of conflict regions, which is exactly the opposite of what merge resolution
+needs). Follow the rules in this agent file instead.
+
 The user will provide the upstream version (for example `v1.1.50` or `1.1.50`)
 in their first message. If they don't, infer it from the current branch name,
 from `upstream-merge-report-<version>.md`, or from the newest relevant report
@@ -243,7 +249,15 @@ be broken. Check every auto-merged file for:
   files changed. Note that this tool compares against the merge base via `HEAD`
   and will be silent until the merge commit lands
 - other CI guards that touched files imply (knip for `kilo-vscode/`,
-  `check-kilocode-change`, source-links, visual regression)
+  `check-kilocode-change`, source-links, visual regression,
+  `script/check-forbidden-strings.ts`)
+- if you encounter a hardcoded upstream URL, repo path, or attribution string
+  during conflict resolution that obviously shouldn't ship in Kilo (e.g. another
+  `https://opencode.ai/...` link, an `anomalyco/opencode` reference, an
+  attribution header naming "opencode"), suggest adding a literal pattern for
+  it to `script/check-forbidden-strings.ts` in the merge summary so future
+  merges catch it automatically. Don't add it silently mid-merge — flag it for
+  the user.
 
 ### 9. Commit with the standard message
 
@@ -342,7 +356,7 @@ Structure the description so reviewers can skim:
 - **What to test**: explicit, scenario-level test steps for each non-trivial
   change. Don't list tests; list *user-visible behaviour* so a tester who
   doesn't read the diff can exercise it.
-- **CI guards to watch**: typecheck, knip, annotation check, visual regression.
+- **CI guards to watch**: typecheck, knip, annotation check, UI browser tests.
 - **Follow-ups**: any `TODO:` you left in code, as a bullet list with links.
 
 ## User-approval checkpoints

@@ -19,10 +19,22 @@ export const CodeWithAiNav: NavSection[] = [
         children: "CLI",
         subLinks: [{ href: "/code-with-ai/platforms/cli-reference", children: "Command Reference" }],
       },
+      {
+        href: "/code-with-ai/platforms/kilo-connect",
+        children: "Kilo Connect",
+        subLinks: [
+          { href: "/code-with-ai/platforms/slack", children: "Slack" },
+          { href: "/code-with-ai/platforms/github", children: "GitHub" },
+          { href: "/code-with-ai/platforms/linear", children: "Linear" },
+        ],
+      },
       { href: "/code-with-ai/platforms/cloud-agent", children: "Cloud Agent" },
       { href: "/code-with-ai/platforms/mobile", children: "Mobile Apps" },
-      { href: "/code-with-ai/platforms/slack", children: "Slack" },
-      { href: "/code-with-ai/app-builder", children: "App Builder" },
+    ],
+  },
+  {
+    title: "Features",
+    links: [
       {
         href: "/code-with-ai/gastown",
         children: "Gas Town by Kilo",
@@ -34,6 +46,12 @@ export const CodeWithAiNav: NavSection[] = [
           { href: "/code-with-ai/gastown/code-review", children: "Code Review" },
           { href: "/code-with-ai/gastown/settings", children: "Settings" },
           { href: "/code-with-ai/gastown/troubleshooting", children: "Troubleshooting" },
+          { href: "/code-with-ai/gastown/wasteland", children: "Wasteland" },
+          { href: "/code-with-ai/gastown/wasteland/quick-start", children: "Wasteland: Quick Start" },
+          { href: "/code-with-ai/gastown/wasteland/concepts", children: "Wasteland: Concepts" },
+          { href: "/code-with-ai/gastown/wasteland/workflow", children: "Wasteland: Workflow" },
+          { href: "/code-with-ai/gastown/wasteland/admin", children: "Wasteland: Administration" },
+          { href: "/code-with-ai/gastown/wasteland/settings", children: "Wasteland: Settings" },
         ],
       },
     ],
@@ -44,6 +62,10 @@ export const CodeWithAiNav: NavSection[] = [
       {
         href: "/code-with-ai/agents/chat-interface",
         children: "Chat Interface",
+      },
+      {
+        href: "/code-with-ai/agents/session-history",
+        children: "Session History and Search",
       },
       {
         href: "/code-with-ai/agents/context-mentions",
@@ -66,24 +88,21 @@ export const CodeWithAiNav: NavSection[] = [
         href: "/code-with-ai/agents/using-agents",
         children: "Agents",
         subLinks: [
-          { href: "/code-with-ai/agents/using-agents", children: "Using Agents" },
           {
             href: "/code-with-ai/agents/orchestrator-mode",
             children: "Orchestrator Mode",
           },
         ],
       },
+      {
+        href: "/code-with-ai/agents/goals",
+        children: "Session Goals",
+      },
     ],
   },
-
   {
     title: "Productivity Tools",
     links: [
-      {
-        href: "/code-with-ai/features/autocomplete",
-        children: "Autocomplete",
-        subLinks: [{ href: "/code-with-ai/features/autocomplete/mistral-setup", children: "Mistral Setup" }],
-      },
       { href: "/code-with-ai/features/code-actions", children: "Code Actions" },
       {
         href: "/code-with-ai/features/enhance-prompt",
@@ -99,12 +118,7 @@ export const CodeWithAiNav: NavSection[] = [
         href: "/code-with-ai/features/browser-use",
         children: "Agent Behavior",
         subLinks: [
-          { href: "/code-with-ai/features/browser-use", children: "Browser Use" },
-          { href: "/code-with-ai/features/fast-edits", children: "Fast Edits" },
-          {
-            href: "/code-with-ai/features/task-todo-list",
-            children: "Task Todo List",
-          },
+          { href: "/code-with-ai/features/task-todo-list", children: "Task Todo List" },
           { href: "/code-with-ai/features/checkpoints", children: "Checkpoints" },
           { href: "/code-with-ai/features/file-encoding", children: "File Encoding" },
         ],
